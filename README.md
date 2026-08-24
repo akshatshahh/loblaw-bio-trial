@@ -89,11 +89,9 @@ This design scales to hundreds of projects, thousands or millions of samples, an
 
 ## Dashboard
 
-`Dashboard URL: https://github.com/akshatshahh/loblaw-bio-trial`
+`Dashboard URL: https://teikoassessment.streamlit.app`
 
-Open that repository in GitHub Codespaces, run `make setup`, `make pipeline`, and `make dashboard`, then use the forwarded port `8501`. The app lets you filter by condition, treatment, and sample type across relative frequencies, response analysis, and the baseline subset.
-
-To publish a hosted Streamlit URL from this repository, deploy it on Streamlit Community Cloud and replace the line above with the live app URL.
+The hosted app supports filters for condition, treatment, and sample type across relative frequencies, response analysis, and the baseline subset. To run the same dashboard locally or in GitHub Codespaces, use `make dashboard` and open port `8501`.
 
 ## Reproducibility notes
 
