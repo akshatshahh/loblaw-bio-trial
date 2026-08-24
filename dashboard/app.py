@@ -8,8 +8,9 @@ import plotly.express as px
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_FILE = ROOT / "loblaw_bio.db"
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
+from load_data import DB_FILE, load_data
 from analysis import POPULATIONS, compute_responder_statistics
 
 CONTROL_LABEL = "control"
@@ -17,8 +18,14 @@ RESPONSE_ORDER = ["yes", "no", CONTROL_LABEL]
 
 st.set_page_config(page_title="Loblaw Bio | Immune Cell Analysis", page_icon="🧬", layout="wide")
 
-@st.cache_data
+@st.cache_resource
+def ensure_database() -> str:
+    if not DB_FILE.exists():
+        load_data()
+    return str(DB_FILE)
 
+
+@st.cache_data
 def load_summary() -> pd.DataFrame:
     sql = """
     WITH sample_totals AS (
@@ -88,8 +95,11 @@ def main():
     st.title("Loblaw Bio — Immune Cell Trial Dashboard")
     st.caption("Interactive analysis of cell-count.csv. Relative frequencies are calculated within sample.")
 
-    if not DB_FILE.exists():
-        st.error("Database not found. Run `make pipeline` first.")
+    try:
+        with st.spinner("Loading cell-count.csv into the database..."):
+            ensure_database()
+    except Exception as exc:
+        st.error(f"Could not prepare the database from cell-count.csv: {exc}")
         st.stop()
 
     df = load_summary()
